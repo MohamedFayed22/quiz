@@ -39,7 +39,7 @@ export const signup = async (req, res, next) => {
 export const updateUser = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { name, email, password } = req.body;
+    const { name, email } = req.body;
 
     const user = await User.findByPk(id);
     if (!user) {
