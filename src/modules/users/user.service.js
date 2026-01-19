@@ -1,4 +1,5 @@
 import User from "../../DB/models/user.model.js";
+import bcrypt from "bcrypt";
 
 export const getAllUsers = async (req, res, next) => {
   const users = await User.findAll();
@@ -21,9 +22,12 @@ export const signup = async (req, res, next) => {
       return res.status(401).json({ message: "Email already in use" });
     }
 
-    const hashPassword = await bcrypt.hash(password, 10);
+    const newUser = await User.create({
+      name,
+      email,
+      password: await bcrypt.hash(password, 10),
+    });
 
-    const newUser = await User.create({ name, email, password: hashPassword });
     res
       .status(201)
       .json({ message: "User created successfully", data: newUser });
